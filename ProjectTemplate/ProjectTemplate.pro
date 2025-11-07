@@ -1,7 +1,6 @@
 TEMPLATE = app
 CONFIG += console c++17
 CONFIG -= app_bundle
-CONFIG -= qt
 
 # === Directory setup ===
 CODE_DIR = $$PWD/../code
@@ -16,6 +15,7 @@ INCLUDEPATH += \
 
 # === Source files ===
 SOURCES += \
+    calendarview.cpp \
     main.cpp \
     $$files($$CODE_DIR/*.cpp, true) \
     $$files($$CODE_DIR/core/*.cpp, true) \
@@ -29,7 +29,8 @@ HEADERS += \
     $$files($$CODE_DIR/core/*.h, true) \
     $$files($$CODE_DIR/controllers/*.h, true) \
     $$files($$CODE_DIR/data/*.h, true) \
-    $$files($$CODE_DIR/ui/*.h, true)
+    $$files($$CODE_DIR/ui/*.h, true) \
+    calendarview.h
 
 # === Extra / Resource files (visible in Qt Creator) ===
 DISTFILES += \
@@ -41,3 +42,5 @@ DISTFILES += \
     $$CODE_DIR/controllers/*.txt \
     $$CODE_DIR/data/*.txt \
     $$CODE_DIR/ui/*.txt
+
+QT += widgets
