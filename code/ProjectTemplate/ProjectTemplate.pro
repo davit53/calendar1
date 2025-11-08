@@ -3,10 +3,11 @@ CONFIG += console c++17
 CONFIG -= app_bundle
 
 SOURCES += \
-        build/calendarview.cpp \
+        calendarview.cpp \
         main.cpp
 
 HEADERS += \
-    build/calendarview.h
+    build/calendarview.h \
+    calendarview.h
 
 QT += widgets
