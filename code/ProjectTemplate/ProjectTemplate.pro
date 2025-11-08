@@ -1,7 +1,12 @@
 TEMPLATE = app
 CONFIG += console c++17
 CONFIG -= app_bundle
-CONFIG -= qt
 
 SOURCES += \
+        build/calendarview.cpp \
         main.cpp
+
+HEADERS += \
+    build/calendarview.h
+
+QT += widgets
