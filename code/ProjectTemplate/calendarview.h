@@ -2,14 +2,32 @@
 #define CALENDARVIEW_H
 
 #include <QWidget>
+#include <QCalendarWidget>
+#include <QListWidget>
+#include <QPushButton>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QDate>
 
 class CalendarView : public QWidget
 {
     Q_OBJECT
+
 public:
     explicit CalendarView(QWidget *parent = nullptr);
 
-signals:
+private slots:
+    void handleAddTask();
+    void handleDateChanged();
+
+private:
+    QCalendarWidget *calendar;
+    QListWidget *taskList;
+    QPushButton *addTaskButton;
+    QLabel *dateLabel;
+
+    void loadTasksForDate(const QDate &date);
 };
 
 #endif // CALENDARVIEW_H
