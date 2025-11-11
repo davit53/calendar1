@@ -33,8 +33,8 @@ void CalendarView::handleDateChanged()
 void CalendarView::handleAddTask()
 {
     bool ok;
-    QString task = QInputDialog::getText(this, "New Task",
-                                         "Task name:", QLineEdit::Normal, "", &ok);
+    QString task = QInputDialog::getText(this, "New Task", "Task name:", QLineEdit::Normal, "", &ok);
+
     if (ok && !task.isEmpty())
         taskList->addItem(task);
 }
