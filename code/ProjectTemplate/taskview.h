@@ -32,7 +32,7 @@ private:
 
 //use pointes so we dont have to delete manually after window is closed
     QLabel* mTitleLabel;
-    QLabel* mTaskLabel;
+    QLabel* mTaskDescriptionLabel;
     QVBoxLayout* mLayout;
 
 };

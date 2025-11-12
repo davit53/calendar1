@@ -1,5 +1,7 @@
 #include "calendarview.h"
+#include "taskview.h"
 #include <QInputDialog>
+#include <QListWidgetItem>
 
 CalendarView::CalendarView(QWidget *parent)
     : QWidget(parent)
@@ -20,6 +22,9 @@ CalendarView::CalendarView(QWidget *parent)
     // signals
     connect(calendar, &QCalendarWidget::selectionChanged, this, &CalendarView::handleDateChanged);
     connect(addTaskButton, &QPushButton::clicked, this, &CalendarView::handleAddTask);
+
+    // signal for opening a task when clicked
+    connect(taskList, &QListWidget::itemClicked, this, &CalendarView::taskClicked);
 
     loadTasksForDate(calendar->selectedDate());
 }
@@ -43,4 +48,21 @@ void CalendarView::loadTasksForDate(const QDate &date)
 {
     taskList->clear();
     dateLabel->setText("Tasks for " + date.toString("ddd, MMM d yyyy"));
+}
+
+void CalendarView::taskClicked(QListWidgetItem* item)
+{
+    if (item == nullptr)
+    {
+        return;
+    }
+
+    //get the title of task and store it
+    QString titleOfTask= item -> text();
+    TaskView* myTask = new TaskView(titleOfTask, nullptr);
+    TaskView* tv = myTask;
+
+    //clean up
+    tv->setAttribute(Qt::WA_DeleteOnClose);
+    tv->show();
 }

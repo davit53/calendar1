@@ -10,6 +10,8 @@
 #include <QLabel>
 #include <QDate>
 
+class QListWidgetItem;
+
 class CalendarView : public QWidget
 {
     Q_OBJECT
@@ -20,6 +22,7 @@ public:
 private slots:
     void handleAddTask();
     void handleDateChanged();
+    void taskClicked(QListWidgetItem* item);
 
 private:
     QCalendarWidget *calendar;
@@ -28,6 +31,8 @@ private:
     QLabel *dateLabel;
 
     void loadTasksForDate(const QDate &date);
+
+
 };
 
 #endif // CALENDARVIEW_H
