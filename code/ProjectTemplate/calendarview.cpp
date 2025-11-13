@@ -60,10 +60,9 @@ void CalendarView::taskClicked(QListWidgetItem* item)
 
     //get the title of task and store it
     QString titleOfTask= item -> text();
-    TaskView* myTask = new TaskView(titleOfTask, nullptr);
-    TaskView* tv = myTask;
+    TaskView* myTask = taskViewFactory::create(titleOfTask);
 
     //clean up
-    tv->setAttribute(Qt::WA_DeleteOnClose);
-    tv->show();
+    myTask->setAttribute(Qt::WA_DeleteOnClose);
+    myTask->show();
 }
