@@ -1,12 +1,17 @@
 #include <QApplication>
 #include "calendarview.h"
+#include "taskmanager.h"
 
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
 
-    CalendarView window;
-    //give the window a size, name, and show
+    // Create the TaskManager (Observable)
+    TaskManager *manager = new TaskManager();
+
+    // Pass TaskManager into CalendarView (Observer)
+    CalendarView window(manager);
+
     window.setWindowTitle("Smart Scheduler");
     window.resize(400, 300);
     window.show();

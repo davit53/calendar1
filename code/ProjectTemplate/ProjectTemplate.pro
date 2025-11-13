@@ -11,6 +11,9 @@ SOURCES += \
 HEADERS += \
     build/calendarview.h \
     calendarview.h \
+    observable.h \
+    observer.h \
+    taskmanager.h \
     taskview.h \
     taskviewfactory.h
 

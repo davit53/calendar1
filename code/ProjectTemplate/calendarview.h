@@ -10,14 +10,20 @@
 #include <QLabel>
 #include <QDate>
 
+#include "TaskManager.h"
+
 class QListWidgetItem;
 
-class CalendarView : public QWidget
+// Displays calendar UI and updates automatically through Observer pattern.
+class CalendarView : public QWidget, public Observer
 {
     Q_OBJECT
 
 public:
-    explicit CalendarView(QWidget *parent = nullptr);
+    explicit CalendarView(TaskManager *manager, QWidget *parent = nullptr);
+
+    // Observer update() — called when TaskManager changes
+    void update() override;
 
 private slots:
     void handleAddTask();
@@ -25,14 +31,14 @@ private slots:
     void taskClicked(QListWidgetItem* item);
 
 private:
+    TaskManager *manager;
+
     QCalendarWidget *calendar;
     QListWidget *taskList;
     QPushButton *addTaskButton;
     QLabel *dateLabel;
 
     void loadTasksForDate(const QDate &date);
-
-
 };
 
 #endif // CALENDARVIEW_H
