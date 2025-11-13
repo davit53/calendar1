@@ -4,8 +4,6 @@
  *
  */
 
-#pragma once
-
 #ifndef TASKVIEW_H
 #define TASKVIEW_H
 

@@ -5,11 +5,13 @@ CONFIG -= app_bundle
 SOURCES += \
         calendarview.cpp \
         main.cpp \
-        taskview.cpp
+        taskview.cpp \
+        taskviewfactory.cpp
 
 HEADERS += \
     build/calendarview.h \
     calendarview.h \
-    taskview.h
+    taskview.h \
+    taskviewfactory.h
 
 QT += widgets

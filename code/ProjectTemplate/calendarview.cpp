@@ -1,5 +1,6 @@
 #include "calendarview.h"
 #include "taskview.h"
+#include "taskviewfactory.h"
 #include <QInputDialog>
 #include <QListWidgetItem>
 
