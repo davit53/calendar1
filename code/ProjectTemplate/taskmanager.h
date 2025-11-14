@@ -4,23 +4,33 @@
 #include <vector>
 #include "taskviewfactory.h"
 #include "observable.h"
+#include <QString>
 
 class TaskManager : public Observable
 {
 public:
+
+    struct Task
+    {
+        QString title;
+        QString description;
+    };
+
     TaskManager() = default;
 
-    void addTask(const QString &title) {
-        tasks.push_back(title);
+    void addTask(const QString title, const QString description)
+    {
+        tasks.push_back({title, description});
         notifyObservers();        //notifies CalendarView + TaskView
     }
 
-    const std::vector<QString>& getTasks() const {
+    const std::vector<Task>& getTasks() const
+    {
         return tasks;
     }
 
 private:
-    std::vector<QString> tasks;
+    std::vector<Task> tasks;
 };
 
 #endif // TASKMANAGER_H

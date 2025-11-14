@@ -10,7 +10,7 @@
 #include <QLabel>
 #include <QDate>
 
-#include "TaskManager.h"
+#include "taskmanager.h"
 
 class QListWidgetItem;
 

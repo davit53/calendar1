@@ -21,9 +21,10 @@ class TaskView : public QWidget
 public:
 
 //constructor with display text and
-    explicit TaskView(const QString titleOfTask, QWidget *parent = nullptr);
+    explicit TaskView(const QString titleOfTask, const QString description, QWidget *parent = nullptr);
 
     void setTaskTitle(QString titleOfTask);
+    void setTaskDescription(const QString description);
 
 //text for the title, task and pointer to vertical layout
 private:

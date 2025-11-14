@@ -3,6 +3,7 @@
 #include "taskviewfactory.h"
 #include <QInputDialog>
 #include <QListWidgetItem>
+#include <QLineEdit>
 
 CalendarView::CalendarView(TaskManager *manager, QWidget *parent)
     : QWidget(parent), manager(manager)
@@ -50,13 +51,17 @@ void CalendarView::handleDateChanged()
 
 void CalendarView::handleAddTask()
 {
-    bool ok;
-    QString task = QInputDialog::getText(
+    bool ok = false;
+    QString title = QInputDialog::getText(
         this, "New Task", "Task name:", QLineEdit::Normal, "", &ok);
 
-    if (ok && !task.isEmpty()) {
-        manager->addTask(task);    //notify observers automatically
+    QString description = QInputDialog::getText(this, "Task Description", "Description", QLineEdit::Normal, "", &ok);
+
+    if (ok && !title.isEmpty()) {
+        manager->addTask(title, description);    //notify observers automatically
     }
+
+    //desictipion aciton
 }
 
 void CalendarView::loadTasksForDate(const QDate &date)
@@ -64,9 +69,17 @@ void CalendarView::loadTasksForDate(const QDate &date)
     taskList->clear();
     dateLabel->setText("Tasks for " + date.toString("ddd, MMM d yyyy"));
 
-    // List all tasks (simple version for now)
-    for (const QString &t : manager->getTasks()) {
-        taskList->addItem(t);
+    //store list of tasks from task mamager
+    const std::vector<TaskManager::Task> &tasks = manager -> getTasks();
+
+    // show the title in the list
+    for (const TaskManager::Task &t : tasks)
+    {
+
+        QListWidgetItem *item = new QListWidgetItem(t.title, taskList);
+
+        item -> setData(Qt::UserRole, t.description);
+
     }
 }
 
@@ -77,9 +90,11 @@ void CalendarView::taskClicked(QListWidgetItem* item)
         return;
     }
 
-    //get the title of task and store it
-    QString titleOfTask= item -> text();
-    TaskView* myTask = taskViewFactory::create(titleOfTask);
+    //get the title and description of task and store it
+    QString titleOfTask = item -> text();
+    QString descriptionOfTask = item -> data(Qt::UserRole).toString();
+
+    TaskView* myTask = taskViewFactory::create(titleOfTask, descriptionOfTask);
 
     //clean up
     myTask->setAttribute(Qt::WA_DeleteOnClose);

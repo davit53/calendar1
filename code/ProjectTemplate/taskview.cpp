@@ -3,11 +3,11 @@
 #include <QLabel>
 #include <QVBoxLayout>
 
-TaskView::TaskView(const QString titleOfTask, QWidget *parent) : QWidget(parent),
+TaskView::TaskView(const QString titleOfTask, const QString description, QWidget *parent) : QWidget(parent),
 
     //make the box for the task and the text variables
     mTitleLabel(new QLabel(titleOfTask, this)),
-    mTaskDescriptionLabel(new QLabel("Put description here", this)),
+    mTaskDescriptionLabel(new QLabel(description, this)),
     mLayout(new QVBoxLayout(this))
 {
 
@@ -24,4 +24,15 @@ TaskView::TaskView(const QString titleOfTask, QWidget *parent) : QWidget(parent)
     mLayout->addWidget(mTaskDescriptionLabel);
     setLayout(mLayout);
 
+}
+
+void TaskView::setTaskTitle(const QString titleOfTask)
+{
+    mTitleLabel->setText(titleOfTask);
+    setWindowTitle(titleOfTask);
+}
+
+void TaskView::setTaskDescription(const QString description)
+{
+    mTaskDescriptionLabel->setText(description);
 }

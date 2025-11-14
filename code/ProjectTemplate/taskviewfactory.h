@@ -19,7 +19,7 @@ public:
 
     //static method so we dont have to make a TaskViewFacotry object itself
     //return new TaskView object
-    static TaskView* create(const QString title);
+    static TaskView* create(const QString title, const QString description);
 
 };
 
