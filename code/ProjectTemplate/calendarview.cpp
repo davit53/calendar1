@@ -72,11 +72,16 @@ void CalendarView::loadTasksForDate(const QDate &date)
 
 void CalendarView::taskClicked(QListWidgetItem* item)
 {
-    if (!item) return;
+    if (!item)
+    {
+        return;
+    }
 
-    QString titleOfTask = item->text();
-    TaskView *myTask = taskViewFactory::create(titleOfTask);
+    //get the title of task and store it
+    QString titleOfTask= item -> text();
+    TaskView* myTask = taskViewFactory::create(titleOfTask);
 
+    //clean up
     myTask->setAttribute(Qt::WA_DeleteOnClose);
     myTask->show();
 }
