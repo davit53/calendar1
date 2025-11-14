@@ -14,7 +14,7 @@
 
 class QListWidgetItem;
 
-// Displays calendar UI and updates automatically through Observer pattern.
+//displays calendar UI and updates automatically through Observer pattern.
 class CalendarView : public QWidget, public Observer
 {
     Q_OBJECT
@@ -22,17 +22,18 @@ class CalendarView : public QWidget, public Observer
 public:
     explicit CalendarView(TaskManager *manager, QWidget *parent = nullptr);
 
-    // Observer update() — called when TaskManager changes
+    //observer update(), called when TaskManager changes aka when a task is added
     void update() override;
 
+//slots to handle user interactions
 private slots:
     void handleAddTask();
     void handleDateChanged();
     void taskClicked(QListWidgetItem* item);
 
+//widgets and buttons for calendar view and task data manager
 private:
     TaskManager *manager;
-
     QCalendarWidget *calendar;
     QListWidget *taskList;
     QPushButton *addTaskButton;

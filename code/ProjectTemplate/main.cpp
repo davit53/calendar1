@@ -6,14 +6,15 @@ int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
 
-    // Create the TaskManager (Observable)
+    //create the TaskManager (Observable)
     TaskManager *manager = new TaskManager();
 
-    // Pass TaskManager into CalendarView (Observer)
+    //pass TaskManager into CalendarView, which is observer so we keep ui updated
     CalendarView window(manager);
 
+    //showing our app window
     window.setWindowTitle("Smart Scheduler");
-    window.resize(400, 300);
+    window.resize(800, 500);
     window.show();
 
     return app.exec();
