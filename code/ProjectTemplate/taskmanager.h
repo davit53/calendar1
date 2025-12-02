@@ -5,22 +5,34 @@
 #include "taskviewfactory.h"
 #include "observable.h"
 #include <QString>
+#include <QDate>
 
 class TaskManager : public Observable
 {
 public:
 
+    //Create enums for priority and status variables for tasksinstead,
+    enum class Status {Uninitiated, InProgress, Done, CreationHold};
+    enum class Prio {Low, Medium, High, CreationHold};
+
     struct Task
     {
         QString title;
         QString description;
+        QDate deadlineDate;
+        Status status;
+        Prio priority;
     };
 
     TaskManager() = default;
 
-    void addTask(const QString title, const QString description)
+    void addTask(const QString title, const QString description, QDate deadlineDate = QDate(), Status status = Status::CreationHold, Prio priority = Prio::CreationHold)
     {
-        tasks.push_back({title, description});
+
+        //create a new task
+        Task newTask = Task{title, description, deadlineDate, status, priority};
+
+        tasks.push_back(newTask);
         notifyObservers();        //notifies CalendarView + TaskView
     }
 

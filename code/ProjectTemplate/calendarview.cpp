@@ -58,7 +58,7 @@ void CalendarView::handleAddTask()
     QString description = QInputDialog::getText(this, "Task Description", "Description", QLineEdit::Normal, "", &ok);
 
     if (ok && !title.isEmpty()) {
-        manager->addTask(title, description); //notify observers automatically
+        manager -> addTask(title, description); //notify observers automatically
     }
 
 
