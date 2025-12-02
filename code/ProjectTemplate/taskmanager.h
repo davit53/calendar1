@@ -22,15 +22,16 @@ public:
         QDate deadlineDate;
         Status status;
         Prio priority;
+        QDate taskDateOnCalendar;
     };
 
     TaskManager() = default;
 
-    void addTask(const QString title, const QString description, QDate deadlineDate = QDate(), Status status = Status::CreationHold, Prio priority = Prio::CreationHold)
+    void addTask(const QString title, const QString description, QDate deadlineDate = QDate(), Status status = Status::CreationHold, Prio priority = Prio::CreationHold, QDate taskDateOnCalendar = QDate())
     {
 
         //create a new task
-        Task newTask = Task{title, description, deadlineDate, status, priority};
+        Task newTask = Task{title, description, deadlineDate, status, priority, taskDateOnCalendar};
 
         tasks.push_back(newTask);
         notifyObservers();        //notifies CalendarView + TaskView

@@ -77,7 +77,7 @@ void CalendarView::handleAddTask()
     {
         prioValue = TaskManager::Prio::Medium;
     }
-    else if(choosePrio == "Medium")
+    else if(choosePrio == "High")
     {
         prioValue = TaskManager::Prio::High;
     }
@@ -110,16 +110,18 @@ void CalendarView::handleAddTask()
 
     QString deadlineUserInput = QInputDialog::getText(this, "Task Deadline", "Please Enter Deadline [YYYY-MM-DD]: ", QLineEdit::Normal, QDate::currentDate().toString("YYYY-MM-DD"), &ok);
 
-    QDate deadlineDate = QDate::fromString(deadlineUserInput, "YYYY-MM-DD");
+    QDate deadlineDate = QDate::fromString(deadlineUserInput, "yyyy-MM-dd");
 
     if(deadlineDate.isValid() == false)
     {
         deadlineDate = QDate();
     }
 
+    QDate taskDateOnCalendar = deadlineDate;
+
     // repleace default values with user added value
     if (ok && !title.isEmpty()) {
-        manager -> addTask(title, description, deadlineDate, statusValue, prioValue); //notify observers automatically
+        manager -> addTask(title, description, deadlineDate, statusValue, prioValue, taskDateOnCalendar); //notify observers automatically
     }
 
 
@@ -138,9 +140,12 @@ void CalendarView::loadTasksForDate(const QDate &date)
     for (const TaskManager::Task &t : tasks)
     {
 
-        QListWidgetItem *item = new QListWidgetItem(t.title, taskList);
+        if(t.taskDateOnCalendar == date)
+        {
+            QListWidgetItem *item = new QListWidgetItem(t.title, taskList);
+            item -> setData(Qt::UserRole, t.description);
+        }
 
-        item -> setData(Qt::UserRole, t.description);
 
     }
 }
