@@ -51,15 +51,77 @@ void CalendarView::handleDateChanged()
 
 void CalendarView::handleAddTask()
 {
+    //title and description
+
     bool ok = false;
     QString title = QInputDialog::getText(
         this, "New Task", "Task name:", QLineEdit::Normal, "", &ok);
 
     QString description = QInputDialog::getText(this, "Task Description", "Description", QLineEdit::Normal, "", &ok);
 
-    if (ok && !title.isEmpty()) {
-        manager -> addTask(title, description); //notify observers automatically
+    //priority of task
+    QStringList prioOptionsForDropdown;
+    prioOptionsForDropdown << "Low" << "Medium" << "High";
+
+    //select from dropdown
+    QString choosePrio = QInputDialog::getItem(this, "Select Task Priority", "Select Priority: ", prioOptionsForDropdown, 1 , false, &ok);
+
+    //assign priority based on what the user chose
+    TaskManager::Prio prioValue = TaskManager::Prio::CreationHold;
+
+    if(choosePrio == "Low")
+    {
+        prioValue = TaskManager::Prio::Low;
     }
+    else if(choosePrio == "Medium")
+    {
+        prioValue = TaskManager::Prio::Medium;
+    }
+    else if(choosePrio == "Medium")
+    {
+        prioValue = TaskManager::Prio::High;
+    }
+
+    //status of task
+    QStringList statusOptionsForDropdown;
+    statusOptionsForDropdown << "Not Started" << "In Progress" << "Done";
+
+    //select status from dropdown
+    QString chooseStatus = QInputDialog::getItem(this, "Select Task Status", "Task Status: ", statusOptionsForDropdown, 0, false, &ok);
+
+
+    //assign status based on what user chose
+    TaskManager::Status statusValue = TaskManager::Status::CreationHold;
+
+    if(chooseStatus == "Not Started")
+    {
+        statusValue = TaskManager::Status::Uninitiated;
+    }
+    else if(chooseStatus == "In Progress")
+    {
+        statusValue = TaskManager::Status::InProgress;
+    }
+    else if(chooseStatus == "Done")
+    {
+        statusValue = TaskManager::Status::Done;
+    }
+
+    //deadline of task
+
+    QString deadlineUserInput = QInputDialog::getText(this, "Task Deadline", "Please Enter Deadline [YYYY-MM-DD]: ", QLineEdit::Normal, QDate::currentDate().toString("YYYY-MM-DD"), &ok);
+
+    QDate deadlineDate = QDate::fromString(deadlineUserInput, "YYYY-MM-DD");
+
+    if(deadlineDate.isValid() == false)
+    {
+        deadlineDate = QDate();
+    }
+
+    // repleace default values with user added value
+    if (ok && !title.isEmpty()) {
+        manager -> addTask(title, description, deadlineDate, statusValue, prioValue); //notify observers automatically
+    }
+
 
 
 }
