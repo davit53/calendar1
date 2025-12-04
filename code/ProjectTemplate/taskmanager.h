@@ -15,6 +15,7 @@ public:
     enum class Status {Uninitiated, InProgress, Done, CreationHold};
     enum class Prio {Low, Medium, High, CreationHold};
 
+
     struct Task
     {
         QString title;
@@ -26,11 +27,13 @@ public:
         int id;
     };
 
+    //constructor
     TaskManager()
     {
         nextId = 1;
     }
 
+    //this function handles task creation
     void addTask(const QString title, const QString description, QDate deadlineDate = QDate(), Status status = Status::CreationHold, Prio priority = Prio::CreationHold, QDate taskDateOnCalendar = QDate())
     {
 
@@ -39,6 +42,30 @@ public:
 
         tasks.push_back(newTask);
         notifyObservers();        //notifies CalendarView + TaskView
+    }
+
+    //this fcuntion handles task delition
+    void deleteTask(int id)
+    {
+
+        //make a varibale for the list of tasks we want to keep
+        std::vector<Task> listToKeep;
+
+        //loop thorugh all task list and keep the ones which id != id we user wants to remove
+        for(const Task& tempTask : tasks)
+        {
+            if(tempTask.id != id)
+            {
+                listToKeep.push_back(tempTask);
+            }
+        }
+
+        //replece old list with new list minus the task we deleted
+        tasks = listToKeep;
+
+        //notify the observers
+        notifyObservers();
+
     }
 
     const std::vector<Task>& getTasks() const
