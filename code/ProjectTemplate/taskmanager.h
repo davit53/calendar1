@@ -23,15 +23,19 @@ public:
         Status status;
         Prio priority;
         QDate taskDateOnCalendar;
+        int id;
     };
 
-    TaskManager() = default;
+    TaskManager()
+    {
+        nextId = 1;
+    }
 
     void addTask(const QString title, const QString description, QDate deadlineDate = QDate(), Status status = Status::CreationHold, Prio priority = Prio::CreationHold, QDate taskDateOnCalendar = QDate())
     {
 
         //create a new task
-        Task newTask = Task{title, description, deadlineDate, status, priority, taskDateOnCalendar};
+        Task newTask = Task{title, description, deadlineDate, status, priority, taskDateOnCalendar, nextId++};
 
         tasks.push_back(newTask);
         notifyObservers();        //notifies CalendarView + TaskView
@@ -44,6 +48,7 @@ public:
 
 private:
     std::vector<Task> tasks;
+    int nextId;
 };
 
 #endif // TASKMANAGER_H
