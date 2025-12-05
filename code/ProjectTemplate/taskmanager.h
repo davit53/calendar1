@@ -25,6 +25,15 @@ public:
         Prio priority;
         QDate taskDateOnCalendar;
         int id;
+
+        //getter for id
+        int getId() const
+        {
+
+            return id;
+
+        }
+
     };
 
     //constructor

@@ -12,6 +12,8 @@
 
 class QLabel;
 class QVBoxLayout;
+class TaskManager;
+class QPushButton;
 
 class TaskView : public QWidget
 {
@@ -21,7 +23,7 @@ class TaskView : public QWidget
 public:
 
 //constructor with display text and
-    explicit TaskView(const QString titleOfTask, const QString description, QWidget *parent = nullptr);
+    explicit TaskView(TaskManager* manager, int taskID, const QString titleOfTask, const QString description, QWidget *parent = nullptr);
 
     void setTaskTitle(QString titleOfTask);
     void setTaskDescription(const QString description);
@@ -33,6 +35,13 @@ private:
     QLabel* mTitleLabel;
     QLabel* mTaskDescriptionLabel;
     QVBoxLayout* mLayout;
+    QPushButton* mDeleteButton;
+
+    TaskManager* manager;
+    int taskId;
+
+private slots:
+    void handleDelete();
 
 };
 

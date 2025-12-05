@@ -128,6 +128,7 @@ void CalendarView::handleAddTask()
 
 }
 
+//this function loops through all tasks and adds a QListWidgetItem for each task
 void CalendarView::loadTasksForDate(const QDate &date)
 {
     taskList->clear();
@@ -144,6 +145,10 @@ void CalendarView::loadTasksForDate(const QDate &date)
         {
             QListWidgetItem *item = new QListWidgetItem(t.title, taskList);
             item -> setData(Qt::UserRole, t.description);
+
+            item -> setData(Qt::UserRole + 1, t.getId());
+
+            taskList -> addItem(item);
         }
 
 
@@ -161,7 +166,9 @@ void CalendarView::taskClicked(QListWidgetItem* item)
     QString titleOfTask = item -> text();
     QString descriptionOfTask = item -> data(Qt::UserRole).toString();
 
-    TaskView* myTask = taskViewFactory::create(titleOfTask, descriptionOfTask);
+    int id = item -> data(Qt::UserRole + 1).toInt();
+
+    TaskView* myTask = taskViewFactory::create(manager, id, titleOfTask, descriptionOfTask);
 
     //clean up
     myTask->setAttribute(Qt::WA_DeleteOnClose);

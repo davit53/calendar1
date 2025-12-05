@@ -2,8 +2,15 @@
 
 #include <QLabel>
 #include <QVBoxLayout>
+#include "taskmanager.h"
+#include "QPushButton"
 
-TaskView::TaskView(const QString titleOfTask, const QString description, QWidget *parent) : QWidget(parent),
+TaskView::TaskView(TaskManager* manager, int taskID,
+                   const QString titleOfTask,
+                   const QString description,
+                   QWidget *parent)
+    : QWidget(parent), manager(manager), taskId(taskID),
+
     //make the box for the task and the text variables
     mTitleLabel(new QLabel(titleOfTask, this)),
     mTaskDescriptionLabel(new QLabel(description, this)),
@@ -27,12 +34,18 @@ TaskView::TaskView(const QString titleOfTask, const QString description, QWidget
     titleHeader->setFont(boldFont);
     descHeader->setFont(boldFont);
 
+    //add delete button
+    mDeleteButton = new QPushButton("Delete Task", this);
+
     //adding all widgets
     mLayout->addWidget(titleHeader);
     mLayout->addWidget(mTitleLabel);
     mLayout->addWidget(descHeader);
     mLayout->addWidget(mTaskDescriptionLabel);
     setLayout(mLayout);
+
+    //connect the button so it can send a signal
+    connect(mDeleteButton, &QPushButton::clicked, this, &TaskView::handleDelete);
 
 }
 
@@ -45,4 +58,10 @@ void TaskView::setTaskTitle(const QString titleOfTask)
 void TaskView::setTaskDescription(const QString description)
 {
     mTaskDescriptionLabel->setText(description);
+}
+
+void TaskView::handleDelete()
+{
+    manager->deleteTask(taskId);
+    close();
 }
