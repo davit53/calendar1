@@ -4,6 +4,9 @@
 #include <QVBoxLayout>
 #include "taskmanager.h"
 #include "QPushButton"
+#include <QMessageBox>
+#include <QLineEdit>
+#include <QTextEdit>
 
 TaskView::TaskView(TaskManager* manager, int taskID,
                    const QString titleOfTask,
@@ -28,6 +31,9 @@ TaskView::TaskView(TaskManager* manager, int taskID,
     QLabel* titleHeader = new QLabel("Task:", this);
     QLabel* descHeader = new QLabel("Description:", this);
 
+    //make the edit button
+    mEditButton = new QPushButton("Edit");
+
     //make labels bold
     QFont boldFont;
     boldFont.setBold(true);
@@ -42,10 +48,12 @@ TaskView::TaskView(TaskManager* manager, int taskID,
     mLayout->addWidget(mTitleLabel);
     mLayout->addWidget(descHeader);
     mLayout->addWidget(mTaskDescriptionLabel);
+    mLayout -> addWidget(mEditButton);
     setLayout(mLayout);
 
     //connect the button so it can send a signal
     connect(mDeleteButton, &QPushButton::clicked, this, &TaskView::handleDelete);
+    connect(mEditButton, &QPushButton::clicked, this, &TaskView::handleEdit);
 
 }
 
@@ -64,4 +72,18 @@ void TaskView::handleDelete()
 {
     manager->deleteTask(taskId);
     close();
+}
+void TaskView::handleEdit()
+{
+
+    //QMessageBox::information(this, "Edit", "Edit button clicked for task ID: " + QString::number(taskId));
+    //use hide() fnction to hide the old lables
+    mTitleLabel -> hide();
+    mTaskDescriptionLabel -> hide();
+    mEditButton -> hide();
+
+    //create field
+    mTitleEdit = new QLineEdit(mTitleLabel -> text(), this);
+    mDescriptionEdit = new QTextEdit(mTaskDescriptionLabel -> text(), this);
+
 }

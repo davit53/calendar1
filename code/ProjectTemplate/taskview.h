@@ -14,6 +14,8 @@ class QLabel;
 class QVBoxLayout;
 class TaskManager;
 class QPushButton;
+class QLineEdit;
+class QTextEdit;
 
 class TaskView : public QWidget
 {
@@ -36,12 +38,16 @@ private:
     QLabel* mTaskDescriptionLabel;
     QVBoxLayout* mLayout;
     QPushButton* mDeleteButton;
+    QPushButton* mEditButton;
+    QLineEdit* mTitleEdit;
+    QTextEdit* mDescriptionEdit;
 
     TaskManager* manager;
     int taskId;
 
 private slots:
     void handleDelete();
+    void handleEdit();
 
 };
 
