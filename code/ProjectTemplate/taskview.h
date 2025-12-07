@@ -41,6 +41,7 @@ private:
     QPushButton* mEditButton;
     QLineEdit* mTitleEdit;
     QTextEdit* mDescriptionEdit;
+    QPushButton* mSaveEditButton;
 
     TaskManager* manager;
     int taskId;

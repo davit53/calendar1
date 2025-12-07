@@ -77,6 +77,29 @@ public:
 
     }
 
+
+    //this function handles editing a task
+    void editTask(int id, const QString& newTitle, const QString& newDescription)
+    {
+
+        //loop though all tasks and find the task the user wants to edit uisng the id
+        for(Task& tempTask : tasks)
+        {
+            if(tempTask.id == id)
+            {
+                tempTask.title = newTitle;
+                tempTask.description = newDescription;
+
+                //break out of loop once we find the task and change title+description;
+                break;
+            }
+        }
+
+        //notify the observers
+        notifyObservers();
+
+    }
+
     const std::vector<Task>& getTasks() const
     {
         return tasks;

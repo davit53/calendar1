@@ -85,5 +85,17 @@ void TaskView::handleEdit()
     //create field
     mTitleEdit = new QLineEdit(mTitleLabel -> text(), this);
     mDescriptionEdit = new QTextEdit(mTaskDescriptionLabel -> text(), this);
+    mSaveEditButton = new QPushButton("Save", this);
+
+    //add to layout
+    mLayout -> addWidget(mTitleEdit);
+    mLayout -> addWidget(mDescriptionEdit);
+    mLayout -> addWidget(mSaveEditButton);
+
+    //connect the button
+    connect(mSaveEditButton, &QPushButton::clicked, this, [this]() {QString newTitle = mTitleEdit -> text();
+                                                                QString newDescription = mDescriptionEdit -> toPlainText();
+                                                                manager -> editTask(taskId, newTitle, newDescription);
+                                                                close();});
 
 }
