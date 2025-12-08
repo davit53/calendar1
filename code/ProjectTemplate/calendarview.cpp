@@ -72,56 +72,14 @@ void CalendarView::handleAddTask()
 
     QString description = QInputDialog::getText(this, "Task Description", "Description", QLineEdit::Normal, "", &ok);
 
-    //priority of task
-    QStringList prioOptionsForDropdown;
-    prioOptionsForDropdown << "Low" << "Medium" << "High";
 
-    //select from dropdown
-    QString choosePrio = QInputDialog::getItem(this, "Select Task Priority", "Select Priority: ", prioOptionsForDropdown, 1 , false, &ok);
-
-    //assign priority based on what the user chose
-    TaskManager::Prio prioValue = TaskManager::Prio::CreationHold;
-
-    if(choosePrio == "Low")
-    {
-        prioValue = TaskManager::Prio::Low;
-    }
-    else if(choosePrio == "Medium")
-    {
-        prioValue = TaskManager::Prio::Medium;
-    }
-    else if(choosePrio == "High")
-    {
-        prioValue = TaskManager::Prio::High;
-    }
-
-    //status of task
-    QStringList statusOptionsForDropdown;
-    statusOptionsForDropdown << "Not Started" << "In Progress" << "Done";
-
-    //select status from dropdown
-    QString chooseStatus = QInputDialog::getItem(this, "Select Task Status", "Task Status: ", statusOptionsForDropdown, 0, false, &ok);
-
-
-    //assign status based on what user chose
-    TaskManager::Status statusValue = TaskManager::Status::CreationHold;
-
-    if(chooseStatus == "Not Started")
-    {
-        statusValue = TaskManager::Status::Uninitiated;
-    }
-    else if(chooseStatus == "In Progress")
-    {
-        statusValue = TaskManager::Status::InProgress;
-    }
-    else if(chooseStatus == "Done")
-    {
-        statusValue = TaskManager::Status::Done;
-    }
+    TaskManager::Prio prioValue;
+    TaskManager::Status statusValue;
+    choosePrioAndStatus(prioValue, statusValue);
 
     //deadline of task
 
-    QString deadlineUserInput = QInputDialog::getText(this, "Task Deadline", "Please Enter Deadline [YYYY-MM-DD]: ", QLineEdit::Normal, QDate::currentDate().toString("YYYY-MM-DD"), &ok);
+    QString deadlineUserInput = QInputDialog::getText(this, "Task Deadline", "Please Enter Deadline [YYYY-MM-DD]: ", QLineEdit::Normal, QDate::currentDate().toString("yyyy-MM-dd"), &ok);
 
     QDate deadlineDate = QDate::fromString(deadlineUserInput, "yyyy-MM-dd");
 
@@ -133,7 +91,8 @@ void CalendarView::handleAddTask()
     QDate taskDateOnCalendar = deadlineDate;
 
     // repleace default values with user added value
-    if (ok && !title.isEmpty()) {
+    if (ok && !title.isEmpty())
+    {
         manager -> addTask(title, description, deadlineDate, statusValue, prioValue, taskDateOnCalendar); //notify observers automatically
     }
 
@@ -216,18 +175,14 @@ void CalendarView::handleDateClicked()
 
     QString title = QInputDialog::getText(this, "Create Task", "Title: ", QLineEdit::Normal, "", &ok);
 
-    if(ok || title.isEmpty() == false)
+    if(ok && title.isEmpty() == false)
     {
-
         description = QInputDialog::getText(this, "Create Task", "Task description: ", QLineEdit::Normal, "", &ok);
-
     }
     //if the user entered empty title, return
     else
     {
-
         return;
-
     }
 
     if(ok == false)
@@ -235,6 +190,30 @@ void CalendarView::handleDateClicked()
         return;
     }
 
+
+    TaskManager::Prio prioValue;
+    TaskManager::Status statusValue;
+    choosePrioAndStatus(prioValue, statusValue);
+
+    if (ok && title.isEmpty() == false)
+    {
+        manager -> addTask(title, description, userSelectedDate, statusValue, prioValue, userSelectedDate);
+    }
+
+    loadTasksForDate(userSelectedDate);
+}
+
+/**
+ * @brief CalendarView::choosePrioAndStatus
+ * @param prio
+ * @param status
+ * this is a helper method that handles the setting of priority and status for tasks
+ */
+void CalendarView::choosePrioAndStatus(TaskManager::Prio &prioVal, TaskManager::Status &statusVal)
+{
+
+    bool ok;
+    ok = false;
 
     //priority of task
     QStringList prioOptionsForDropdown;
@@ -244,19 +223,19 @@ void CalendarView::handleDateClicked()
     QString choosePrio = QInputDialog::getItem(this, "Select Task Priority", "Select Priority: ", prioOptionsForDropdown, 1 , false, &ok);
 
     //assign priority based on what the user chose
-    TaskManager::Prio prioValue = TaskManager::Prio::CreationHold;
+    prioVal = TaskManager::Prio::CreationHold;
 
     if(choosePrio == "Low")
     {
-        prioValue = TaskManager::Prio::Low;
+        prioVal = TaskManager::Prio::Low;
     }
     else if(choosePrio == "Medium")
     {
-        prioValue = TaskManager::Prio::Medium;
+        prioVal = TaskManager::Prio::Medium;
     }
     else if(choosePrio == "High")
     {
-        prioValue = TaskManager::Prio::High;
+        prioVal = TaskManager::Prio::High;
     }
 
     //status of task
@@ -268,25 +247,19 @@ void CalendarView::handleDateClicked()
 
 
     //assign status based on what user chose
-    TaskManager::Status statusValue = TaskManager::Status::CreationHold;
+    statusVal = TaskManager::Status::CreationHold;
 
     if(chooseStatus == "Not Started")
     {
-        statusValue = TaskManager::Status::Uninitiated;
+        statusVal = TaskManager::Status::Uninitiated;
     }
     else if(chooseStatus == "In Progress")
     {
-        statusValue = TaskManager::Status::InProgress;
+        statusVal = TaskManager::Status::InProgress;
     }
     else if(chooseStatus == "Done")
     {
-        statusValue = TaskManager::Status::Done;
+        statusVal = TaskManager::Status::Done;
     }
 
-    if (ok && title.isEmpty() == false)
-    {
-        manager -> addTask(title, description, userSelectedDate, statusValue, prioValue, userSelectedDate);
-    }
-
-    loadTasksForDate(userSelectedDate);
 }

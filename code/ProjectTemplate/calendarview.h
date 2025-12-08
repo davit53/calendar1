@@ -41,6 +41,7 @@ private:
     QLabel *dateLabel;
 
     void loadTasksForDate(const QDate &date);
+    void choosePrioAndStatus(TaskManager::Prio &prio, TaskManager::Status &status);
 };
 
 #endif // CALENDARVIEW_H
