@@ -30,6 +30,7 @@ private slots:
     void handleAddTask();
     void handleDateChanged();
     void taskClicked(QListWidgetItem* item);
+    void handleDateClicked();
 
 //widgets and buttons for calendar view and task data manager
 private:

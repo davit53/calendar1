@@ -49,6 +49,7 @@ TaskView::TaskView(TaskManager* manager, int taskID,
     mLayout->addWidget(descHeader);
     mLayout->addWidget(mTaskDescriptionLabel);
     mLayout -> addWidget(mEditButton);
+    mLayout -> addWidget(mDeleteButton);
     setLayout(mLayout);
 
     //connect the button so it can send a signal
@@ -76,7 +77,6 @@ void TaskView::handleDelete()
 void TaskView::handleEdit()
 {
 
-    //QMessageBox::information(this, "Edit", "Edit button clicked for task ID: " + QString::number(taskId));
     //use hide() fnction to hide the old lables
     mTitleLabel -> hide();
     mTaskDescriptionLabel -> hide();
@@ -97,5 +97,8 @@ void TaskView::handleEdit()
                                                                 QString newDescription = mDescriptionEdit -> toPlainText();
                                                                 manager -> editTask(taskId, newTitle, newDescription);
                                                                 close();});
+
+
+
 
 }
