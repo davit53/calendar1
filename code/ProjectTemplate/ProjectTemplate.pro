@@ -3,12 +3,14 @@ CONFIG += console c++17
 CONFIG -= app_bundle
 
 SOURCES += \
+        alltasksview.cpp \
         calendarview.cpp \
         main.cpp \
         taskview.cpp \
         taskviewfactory.cpp
 
 HEADERS += \
+    alltasksview.h \
     build/calendarview.h \
     calendarview.h \
     observable.h \

@@ -113,6 +113,8 @@ void CalendarView::loadTasksForDate(const QDate &date)
 
     //store list of tasks from task mamager
     const std::vector<TaskManager::Task> &tasks = manager -> getTasks();
+    //hi
+
 
     // show the title in the list
     for (const TaskManager::Task &t : tasks)
