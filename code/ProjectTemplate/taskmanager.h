@@ -7,6 +7,14 @@
 #include <QString>
 #include <QDate>
 
+#include <QFile>
+#include <QDir>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QSaveFile>
+#include <QStandardPaths>
+
 class TaskManager : public Observable
 {
 public:
@@ -104,6 +112,75 @@ public:
     {
         return tasks;
     }
+
+
+    //FUNCTIONS TO LOAD AND SAVE DATA FOR THE APP
+
+    //this function will get save path so we can call it in save() to save to correct path
+    QString getSavePath() const
+    {
+        QString folder = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+
+        //if empty we can initialize folder to home path and create folder
+        if (folder.isEmpty() == true)
+        {
+            folder = QDir::homePath() + "/.smartscheduler";
+        }
+        QDir().mkpath(folder);
+        return folder + "/tasks.json";
+    }
+
+    //function that contains the actual logic to save details to JSON
+    bool save()
+    {
+        QString path = getSavePath();
+
+        QJsonObject root;
+        root["nextId"] = nextId;
+
+        QJsonArray jsonArray;
+
+        for (int i = 0; i < (int)tasks.size(); i++)
+        {
+            const Task& t = tasks[i];
+
+            QJsonObject obj;
+
+            obj["id"] = t.id;
+            obj["title"] = t.title;
+            obj["description"] = t.description;
+
+
+            obj["deadlineDate"] = t.deadlineDate.isValid()
+                ? t.deadlineDate.toString(Qt::ISODate)
+                : "";
+
+            obj["taskDateOnCalendar"] = t.taskDateOnCalendar.isValid()
+                ? t.taskDateOnCalendar.toString(Qt::ISODate)
+                : "";
+
+            obj["status"] = (int)t.status;
+            obj["priority"] = (int)t.priority;
+
+            jsonArray.append(obj);
+        }
+
+        root["tasks"] = jsonArray;
+
+        //save file to the path from getSavePath
+        QSaveFile file(path);
+        if (!file.open(QIODevice::WriteOnly))
+        {
+            return false;
+        }
+
+        QJsonDocument doc(root);
+        file.write(doc.toJson(QJsonDocument::Indented));
+        return file.commit();
+    }
+
+    //LOAD FUNCTION WHEN OPEN APP
+
 
 private:
     std::vector<Task> tasks;
