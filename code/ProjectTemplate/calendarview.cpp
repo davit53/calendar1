@@ -4,6 +4,7 @@
 #include <QInputDialog>
 #include <QListWidgetItem>
 #include <QLineEdit>
+#include "alltasksview.h"
 
 CalendarView::CalendarView(TaskManager *manager, QWidget *parent)
     : QWidget(parent), manager(manager)
@@ -13,29 +14,33 @@ CalendarView::CalendarView(TaskManager *manager, QWidget *parent)
     addTaskButton = new QPushButton("Add Task", this);
     dateLabel = new QLabel("Select a date to view tasks", this);
 
+    //button for viewing all tasks
+    buttonViewAllTasks = new QPushButton("Display All Tasks", this);
+
     // layout
     QVBoxLayout *layout = new QVBoxLayout(this);
-    layout->addWidget(calendar);
-    layout->addWidget(dateLabel);
-    layout->addWidget(taskList);
-    layout->addWidget(addTaskButton);
+    layout -> addWidget(calendar);
+    layout -> addWidget(dateLabel);
+    layout -> addWidget(taskList);
+    layout -> addWidget(addTaskButton);
+    layout -> addWidget(buttonViewAllTasks);
     setLayout(layout);
 
     // Register as Observer
     manager->addObserver(this);
 
     // signals
-    connect(calendar, &QCalendarWidget::selectionChanged,
-            this, &CalendarView::handleDateChanged);
+    connect(calendar, &QCalendarWidget::selectionChanged, this, &CalendarView::handleDateChanged);
 
     //connect the signal for clicking on a date (double click needed therefore ::activated instead of ::clicked)
     connect(calendar, &QCalendarWidget::activated, this, &CalendarView::handleDateClicked);
 
-    connect(addTaskButton, &QPushButton::clicked,
-            this, &CalendarView::handleAddTask);
+    connect(addTaskButton, &QPushButton::clicked, this, &CalendarView::handleAddTask);
 
-    connect(taskList, &QListWidget::itemClicked,
-            this, &CalendarView::taskClicked);
+    connect(taskList, &QListWidget::itemClicked, this, &CalendarView::taskClicked);
+
+    //connect the signal for when viewing all tasks button clicked
+    connect(buttonViewAllTasks, &QPushButton::clicked, this, &CalendarView::handleOpenAllTasksView);
 
 
     loadTasksForDate(calendar->selectedDate());
@@ -263,5 +268,23 @@ void CalendarView::choosePrioAndStatus(TaskManager::Prio &prioVal, TaskManager::
     {
         statusVal = TaskManager::Status::Done;
     }
+
+}
+
+/**
+ * @brief CalendarView::handleOpenAllTasksView
+ * this function opens an independant window from calendarview
+ */
+void CalendarView::handleOpenAllTasksView()
+{
+
+
+    AllTasksView* myView = new AllTasksView(manager);
+
+    //delete the window when its closed
+    myView -> setAttribute(Qt::WA_DeleteOnClose);
+
+    //show the window
+    myView -> show();
 
 }

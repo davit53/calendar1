@@ -31,6 +31,7 @@ private slots:
     void handleDateChanged();
     void taskClicked(QListWidgetItem* item);
     void handleDateClicked();
+    void handleOpenAllTasksView();
 
 //widgets and buttons for calendar view and task data manager
 private:
@@ -39,6 +40,7 @@ private:
     QListWidget *taskList;
     QPushButton *addTaskButton;
     QLabel *dateLabel;
+    QPushButton *buttonViewAllTasks;
 
     void loadTasksForDate(const QDate &date);
     void choosePrioAndStatus(TaskManager::Prio &prio, TaskManager::Status &status);
