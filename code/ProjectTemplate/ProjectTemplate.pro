@@ -11,6 +11,7 @@ SOURCES += \
 
 HEADERS += \
     alltasksview.h \
+    autosaver.h \
     build/calendarview.h \
     calendarview.h \
     observable.h \
