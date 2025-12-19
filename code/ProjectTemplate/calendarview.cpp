@@ -127,7 +127,68 @@ void CalendarView::loadTasksForDate(const QDate &date)
 
         if(t.taskDateOnCalendar == date)
         {
-            QListWidgetItem *item = new QListWidgetItem(t.title, taskList);
+
+            //variable that will hold all info about task
+            QString displayText;
+
+            //display priority next to task name
+            QString textForPrioroty;
+            if(t.priority == TaskManager::Prio::Low)
+            {
+                textForPrioroty = "Low";
+            }
+            else if(t.priority == TaskManager::Prio::Medium)
+            {
+                textForPrioroty = "Medium";
+            }
+            else if(t.priority == TaskManager::Prio::High)
+            {
+                textForPrioroty = "High";
+            }
+            else
+            {
+                textForPrioroty = "";
+            }
+
+            //display priority next to task name
+            QString textForStatus;
+            if(t.status == TaskManager::Status::Uninitiated)
+            {
+                textForStatus = "Not Started";
+            }
+            else if(t.status == TaskManager::Status::InProgress)
+            {
+                textForStatus = "In Progress";
+            }
+            else if(t.status == TaskManager::Status::Done)
+            {
+                textForStatus = "Done";
+            }
+            else
+            {
+                textForStatus = "";
+            }
+
+            displayText = t.title + "                                               Priority: " + textForPrioroty + " | Status: " + textForStatus;
+
+
+            //add to QListWidgetItem
+            QListWidgetItem *item = new QListWidgetItem(displayText, taskList);
+
+            //prio colours
+            if (t.priority == TaskManager::Prio::High)
+            {
+                item -> setForeground(QBrush(Qt::red));
+            }
+            else if (t.priority == TaskManager::Prio::Medium)
+            {
+                item -> setForeground(QBrush(Qt::yellow));
+            }
+            else if (t.priority == TaskManager::Prio::Low)
+            {
+                item -> setForeground(QBrush(Qt::green));
+            }
+
             item -> setData(Qt::UserRole, t.description);
 
             item -> setData(Qt::UserRole + 1, t.getId());
