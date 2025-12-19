@@ -169,7 +169,8 @@ void CalendarView::loadTasksForDate(const QDate &date)
                 textForStatus = "";
             }
 
-            displayText = t.title + "                                               Priority: " + textForPrioroty + " | Status: " + textForStatus;
+            //add padding
+            displayText = t.title + "   Priority: " + textForPrioroty + " | Status: " + textForStatus;
 
 
             //add to QListWidgetItem
