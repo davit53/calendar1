@@ -55,7 +55,52 @@ void AllTasksView::showAllTasksWindow()
 
     for(const TaskManager::Task& tempTask : allTasks)
     {
-        new QListWidgetItem(tempTask.title, tasksList);
+
+        //variable that will hold all info about task
+        QString displayText;
+
+        //display priority next to task name
+        QString textForPrioroty;
+        if(tempTask.priority == TaskManager::Prio::Low)
+        {
+            textForPrioroty = "Low";
+        }
+        else if(tempTask.priority == TaskManager::Prio::Medium)
+        {
+            textForPrioroty = "Medium";
+        }
+        else if(tempTask.priority == TaskManager::Prio::High)
+        {
+            textForPrioroty = "High";
+        }
+        else
+        {
+            textForPrioroty = "";
+        }
+
+        //display priority next to task name
+        QString textForStatus;
+        if(tempTask.status == TaskManager::Status::Uninitiated)
+        {
+            textForStatus = "Not Started";
+        }
+        else if(tempTask.status == TaskManager::Status::InProgress)
+        {
+            textForStatus = "In Progress";
+        }
+        else if(tempTask.status == TaskManager::Status::Done)
+        {
+            textForStatus = "Done";
+        }
+        else
+        {
+            textForStatus = "";
+        }
+
+        //add padding
+        displayText = tempTask.title + "   Priority: " + textForPrioroty + " | Status: " + textForStatus;
+
+        new QListWidgetItem(displayText, tasksList);
     }
 
 }
