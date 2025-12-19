@@ -6,6 +6,11 @@
 #include "observable.h"
 #include <QString>
 #include <QDate>
+#include <QDateTime>
+#include <QTime>
+#include "notificationmanager.h"
+#include "notification.h"
+
 
 #include <QFile>
 #include <QDir>
@@ -58,6 +63,23 @@ public:
         Task newTask = Task{title, description, deadlineDate, status, priority, taskDateOnCalendar, nextId++};
 
         tasks.push_back(newTask);
+
+        //schedule notifications if valid
+        if (deadlineDate.isValid())
+        {
+            //deadline day is "due at end of day"
+            QDateTime dueAt(deadlineDate, QTime(23, 59));
+
+            //overdue
+            NotificationManager::instance().schedule(
+                Notification(newTask.id,
+                             "Task Reminder",
+                             "⚠️ Overdue: " + newTask.title,
+                             dueAt.addSecs(60))
+                );
+        }
+
+
         notifyObservers();        //notifies CalendarView + TaskView
     }
 
@@ -81,6 +103,7 @@ public:
         tasks = listToKeep;
 
         //notify the observers
+        NotificationManager::instance().removeByTaskId(id);
         notifyObservers();
 
     }
@@ -280,6 +303,23 @@ public:
         nextId = loadedNextId;
         if (nextId <= maxIdSeen)
             nextId = maxIdSeen + 1;
+
+        //iterate over tasks and schedule noti for loaded tasks
+        for (const Task& t : tasks)
+        {
+            if (!t.deadlineDate.isValid())
+                continue;
+
+            QDateTime dueAt(t.deadlineDate, QTime(23, 59));
+
+            NotificationManager::instance().schedule(
+                Notification(t.id,
+                             "Task Reminder",
+                             "⚠️ Overdue: " + t.title,
+                             dueAt.addSecs(60))
+                );
+        }
+
 
         //refresh ui and return
         notifyObservers();

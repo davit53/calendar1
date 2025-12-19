@@ -17,6 +17,11 @@ CalendarView::CalendarView(TaskManager *manager, QWidget *parent)
     //button for viewing all tasks
     buttonViewAllTasks = new QPushButton("Display All Tasks", this);
 
+    //button to create noti window
+    buttonViewNotifications = new QPushButton("Notifications", this);
+    notificationWindow = new NotificationWindow(this);
+
+
     // layout
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout -> addWidget(calendar);
@@ -24,6 +29,7 @@ CalendarView::CalendarView(TaskManager *manager, QWidget *parent)
     layout -> addWidget(taskList);
     layout -> addWidget(addTaskButton);
     layout -> addWidget(buttonViewAllTasks);
+    layout -> addWidget(buttonViewNotifications);
     setLayout(layout);
 
     // Register as Observer
@@ -42,6 +48,8 @@ CalendarView::CalendarView(TaskManager *manager, QWidget *parent)
     //connect the signal for when viewing all tasks button clicked
     connect(buttonViewAllTasks, &QPushButton::clicked, this, &CalendarView::handleOpenAllTasksView);
 
+    //connect signal for when viewing notifications clicked
+    connect(buttonViewNotifications, &QPushButton::clicked, this, &CalendarView::handleOpenNotifications);
 
     loadTasksForDate(calendar->selectedDate());
 }
@@ -348,5 +356,18 @@ void CalendarView::handleOpenAllTasksView()
 
     //show the window
     myView -> show();
-
 }
+
+/**
+ * @brief CalendarView::handleOpenNotifications
+ * this function opens an independant window from calendarview
+ */
+void CalendarView::handleOpenNotifications()
+{
+    //show noti
+    notificationWindow->refresh();
+    notificationWindow->show();
+    notificationWindow->raise();
+    notificationWindow->activateWindow();
+}
+

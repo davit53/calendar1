@@ -19,6 +19,7 @@ public:
     void schedule(const Notification& n);
     void removeByTaskId(int taskId);
     int process(); //sends notifications
+    QVector<QString> getPendingNotificationMessages() const;
 
 private:
     //private constructor and QVector to store notifications

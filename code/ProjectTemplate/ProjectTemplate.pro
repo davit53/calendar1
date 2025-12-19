@@ -6,6 +6,8 @@ SOURCES += \
         alltasksview.cpp \
         calendarview.cpp \
         main.cpp \
+        notificationmanager.cpp \
+        notificationwindow.cpp \
         taskview.cpp \
         taskviewfactory.cpp
 
@@ -16,6 +18,7 @@ HEADERS += \
     calendarview.h \
     notification.h \
     notificationmanager.h \
+    notificationwindow.h \
     observable.h \
     observer.h \
     taskmanager.h \

@@ -11,6 +11,7 @@
 #include <QDate>
 
 #include "taskmanager.h"
+#include "notificationwindow.h"
 
 class QListWidgetItem;
 
@@ -32,6 +33,7 @@ private slots:
     void taskClicked(QListWidgetItem* item);
     void handleDateClicked();
     void handleOpenAllTasksView();
+    void handleOpenNotifications();
 
 //widgets and buttons for calendar view and task data manager
 private:
@@ -41,6 +43,8 @@ private:
     QPushButton *addTaskButton;
     QLabel *dateLabel;
     QPushButton *buttonViewAllTasks;
+    QPushButton *buttonViewNotifications;
+    NotificationWindow *notificationWindow;
 
     void loadTasksForDate(const QDate &date);
     void choosePrioAndStatus(TaskManager::Prio &prio, TaskManager::Status &status);
