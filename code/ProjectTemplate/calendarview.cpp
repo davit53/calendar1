@@ -5,6 +5,7 @@
 #include <QListWidgetItem>
 #include <QLineEdit>
 #include "alltasksview.h"
+#include <QMessageBox>
 
 CalendarView::CalendarView(TaskManager *manager, QWidget *parent)
     : QWidget(parent), manager(manager)
@@ -80,8 +81,13 @@ void CalendarView::handleAddTask()
     //title and description
 
     bool ok = false;
-    QString title = QInputDialog::getText(
-        this, "New Task", "Task name:", QLineEdit::Normal, "", &ok);
+    QString title;
+
+    //call the helper function for title prompt
+    if(checkValidTitle(title) == false)
+    {
+        return;
+    }
 
     QString description = QInputDialog::getText(this, "Task Description", "Description", QLineEdit::Normal, "", &ok);
 
@@ -91,22 +97,18 @@ void CalendarView::handleAddTask()
     choosePrioAndStatus(prioValue, statusValue);
 
     //deadline of task
-
-    QString deadlineUserInput = QInputDialog::getText(this, "Task Deadline", "Please Enter Deadline [YYYY-MM-DD]: ", QLineEdit::Normal, QDate::currentDate().toString("yyyy-MM-dd"), &ok);
-
-    QDate deadlineDate = QDate::fromString(deadlineUserInput, "yyyy-MM-dd");
-
-    if(deadlineDate.isValid() == false)
+    QDate userDeadlineDate;
+    if(checkValidDate(userDeadlineDate) == false)
     {
-        deadlineDate = QDate();
+        return;
     }
 
-    QDate taskDateOnCalendar = deadlineDate;
+    QDate taskDateOnCalendar = userDeadlineDate;
 
     // repleace default values with user added value
     if (ok && !title.isEmpty())
     {
-        manager -> addTask(title, description, deadlineDate, statusValue, prioValue, taskDateOnCalendar); //notify observers automatically
+        manager -> addTask(title, description, userDeadlineDate, statusValue, prioValue, taskDateOnCalendar); //notify observers automatically
     }
 
 
@@ -250,7 +252,13 @@ void CalendarView::handleDateClicked()
     ok = false;
     QString description = "";
 
-    QString title = QInputDialog::getText(this, "Create Task", "Title: ", QLineEdit::Normal, "", &ok);
+    QString title;
+
+    //call the helper function for title prompt
+    if(checkValidTitle(title) == false)
+    {
+        return;
+    }
 
     if(ok && title.isEmpty() == false)
     {
@@ -359,15 +367,65 @@ void CalendarView::handleOpenAllTasksView()
 }
 
 /**
- * @brief CalendarView::handleOpenNotifications
- * this function opens an independant window from calendarview
+ * @brief checkValidTitle
+ * @param titleOut
+ * @return this is a helper method that returns true if a title is conisdered valid, false otherwise
  */
-void CalendarView::handleOpenNotifications()
+bool CalendarView::checkValidTitle(QString &myTitle)
 {
-    //show noti
-    notificationWindow->refresh();
-    notificationWindow->show();
-    notificationWindow->raise();
-    notificationWindow->activateWindow();
+    bool ok = false;
+
+    QString title = QInputDialog::getText(this, "Create Task", "Title: ", QLineEdit::Normal, "", &ok);
+
+    //check if user pressed cancel
+    if(ok == false)
+    {
+        return ok;
+    }
+
+    //check if title empty show error message using Qt box
+    if(title.isEmpty())
+    {
+        QMessageBox::warning(this, "Invalid Title", "Task title can't be empty!");
+        return false;
+    }
+
+    myTitle = title;
+
+    return ok;
+}
+
+/**
+ * @brief CalendarView::checkValidDate
+ * @param myDeadLineDate
+ * @return this is a helper method that returns true of the deadline date entered by the user is considered valid, false otherwise
+ */
+bool CalendarView::checkValidDate(QDate &myDeadLineDate)
+{
+
+    bool ok = false;
+
+    QString deadlineUserInput = QInputDialog::getText(this, "Task Deadline", "Please Enter Deadline [YYYY-MM-DD]: ", QLineEdit::Normal, QDate::currentDate().toString("yyyy-MM-dd"), &ok);
+
+    //check if user pressed cancel
+    if(ok == false)
+    {
+        return ok;
+    }
+
+    //convert the string into a QDate
+    QDate deadLineDate = QDate::fromString(deadlineUserInput, "yyyy-MM-dd");
+
+    //use .isValid method to check if the date is valid, if not show error using Qt box
+    if(deadLineDate.isValid() == false)
+    {
+        QMessageBox::warning(this, "Invalid Deadline", "Please follow this format: YYYY-MM-DD");
+        return false;
+    }
+
+    myDeadLineDate = deadLineDate;
+
+    return ok;
+
 }
 
