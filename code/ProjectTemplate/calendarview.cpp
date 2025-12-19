@@ -109,7 +109,7 @@ void CalendarView::handleAddTask()
 /**
  * @brief CalendarView::loadTasksForDate
  * @param date
- * this function loops through all tasks and adds a QListWidgetItem for each task
+ * this function loops through all tasks and adds a QListWidgetItem for each task and displays the name of each task in a box in CalendarView
  */
 void CalendarView::loadTasksForDate(const QDate &date)
 {
