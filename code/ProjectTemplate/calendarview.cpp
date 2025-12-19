@@ -429,3 +429,15 @@ bool CalendarView::checkValidDate(QDate &myDeadLineDate)
 
 }
 
+/**
+ * @brief CalendarView::handleOpenNotifications
+ * this function opens an independant window from calendarview
+ */
+void CalendarView::handleOpenNotifications()
+{
+    //show noti
+    notificationWindow->refresh();
+    notificationWindow->show();
+    notificationWindow->raise();
+    notificationWindow->activateWindow();
+}

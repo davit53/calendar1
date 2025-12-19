@@ -46,6 +46,8 @@ private:
     QPushButton *buttonViewNotifications;
     NotificationWindow *notificationWindow;
 
+    bool checkValidTitle(QString &titleOut);
+    bool checkValidDate(QDate &myDeadLineDate);
     void loadTasksForDate(const QDate &date);
     void choosePrioAndStatus(TaskManager::Prio &prio, TaskManager::Status &status);
 };
