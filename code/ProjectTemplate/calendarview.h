@@ -42,6 +42,7 @@ private:
     QLabel *dateLabel;
     QPushButton *buttonViewAllTasks;
 
+    bool checkValidTitle(QString &titleOut);
     void loadTasksForDate(const QDate &date);
     void choosePrioAndStatus(TaskManager::Prio &prio, TaskManager::Status &status);
 };

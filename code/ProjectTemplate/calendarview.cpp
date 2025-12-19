@@ -5,6 +5,7 @@
 #include <QListWidgetItem>
 #include <QLineEdit>
 #include "alltasksview.h"
+#include <QMessageBox>
 
 CalendarView::CalendarView(TaskManager *manager, QWidget *parent)
     : QWidget(parent), manager(manager)
@@ -72,8 +73,13 @@ void CalendarView::handleAddTask()
     //title and description
 
     bool ok = false;
-    QString title = QInputDialog::getText(
-        this, "New Task", "Task name:", QLineEdit::Normal, "", &ok);
+    QString title;
+
+    //call the helper function for title prompt
+    if(checkValidTitle(title) == false)
+    {
+        return;
+    }
 
     QString description = QInputDialog::getText(this, "Task Description", "Description", QLineEdit::Normal, "", &ok);
 
@@ -242,7 +248,13 @@ void CalendarView::handleDateClicked()
     ok = false;
     QString description = "";
 
-    QString title = QInputDialog::getText(this, "Create Task", "Title: ", QLineEdit::Normal, "", &ok);
+    QString title;
+
+    //call the helper function for title prompt
+    if(checkValidTitle(title) == false)
+    {
+        return;
+    }
 
     if(ok && title.isEmpty() == false)
     {
@@ -349,4 +361,33 @@ void CalendarView::handleOpenAllTasksView()
     //show the window
     myView -> show();
 
+}
+
+/**
+ * @brief checkValidTitle
+ * @param titleOut
+ * @return true if a title is conisdered valid, false otherwise
+ */
+bool CalendarView::checkValidTitle(QString &myTitle)
+{
+    bool ok = false;
+
+    QString title = QInputDialog::getText(this, "Create Task", "Title: ", QLineEdit::Normal, "", &ok);
+
+    //check if user pressed cancel
+    if(ok == false)
+    {
+        return ok;
+    }
+
+    //check if title empty show error message using Qt box
+    if(title.isEmpty())
+    {
+        QMessageBox::warning(this, "Invalid Title", "Task title can't be empty!");
+        return false;
+    }
+
+    myTitle = title;
+
+    return ok;
 }
