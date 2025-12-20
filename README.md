@@ -15,4 +15,4 @@ Push all files before the deadline. This repo is private and only visible to you
 
 
 ## Deliverable 2 Video Link
-https://www.youtube.com/watch?v=3YLNep8EY3I 
+[https://www.youtube.com/watch?v=3YLNep8EY3I ](https://youtu.be/DZqWnHMbAPA)
