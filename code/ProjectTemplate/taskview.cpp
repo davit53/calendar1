@@ -44,10 +44,10 @@ TaskView::TaskView(TaskManager* manager, int taskID,
     mDeleteButton = new QPushButton("Delete Task", this);
 
     //adding all widgets
-    mLayout->addWidget(titleHeader);
-    mLayout->addWidget(mTitleLabel);
-    mLayout->addWidget(descHeader);
-    mLayout->addWidget(mTaskDescriptionLabel);
+    mLayout -> addWidget(titleHeader);
+    mLayout -> addWidget(mTitleLabel);
+    mLayout -> addWidget(descHeader);
+    mLayout -> addWidget(mTaskDescriptionLabel);
     mLayout -> addWidget(mEditButton);
     mLayout -> addWidget(mDeleteButton);
     setLayout(mLayout);

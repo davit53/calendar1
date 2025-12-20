@@ -5,17 +5,20 @@ CONFIG -= app_bundle
 SOURCES += \
         alltasksview.cpp \
         calendarview.cpp \
-        main.cpp \
+        #main.cpp \
         notificationmanager.cpp \
         notificationwindow.cpp \
         taskview.cpp \
-        taskviewfactory.cpp
+        taskviewfactory.cpp \
+        tst_addtasknotifiesobservers.cpp \
+        tst_singletonreturnssameinstance.cpp
 
 HEADERS += \
     alltasksview.h \
     autosaver.h \
     build/calendarview.h \
     calendarview.h \
+    mockobserver.h \
     notification.h \
     notificationmanager.h \
     notificationwindow.h \
@@ -26,3 +29,5 @@ HEADERS += \
     taskviewfactory.h
 
 QT += widgets
+INCLUDEPATH += /opt/homebrew/include
+LIBS += -L/opt/homebrew/lib -lgtest -lgmock -lgtest_main
